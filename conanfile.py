@@ -3,7 +3,7 @@ import os
 
 class GoogleApisCPP(ConanFile):
     name = "googleapis"
-    version = "0.1.5"
+    version = "0.2.1"
     url = "https://github.com/googleapis/cpp-cmakefiles"
     homepage = "https://github.com/googleapis/cpp-cmakefiles"
     settings = "os", "compiler", "build_type", "arch"
@@ -21,8 +21,8 @@ class GoogleApisCPP(ConanFile):
     _build_subfolder = "build_subfolder"
 
     def requirements(self):
-        self.requires.add("grpc/1.20.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.6.1@bincrafters/stable")
+        self.requires.add("grpc/1.24.3@{}/{}".format(self.user, self.channel))
+        self.requires.add("protobuf/3.9.1@bincrafters/stable")
 
     def source(self):
         self.run("wget -q https://github.com/googleapis/cpp-cmakefiles/archive/v{}.tar.gz --no-check-certificate".format(self.version))
@@ -47,6 +47,7 @@ class GoogleApisCPP(ConanFile):
         cmake.install()
 
     def package_info(self):
+        self.cpp_info.libs.append("googleapis_cpp_bigquery_protos")
         self.cpp_info.libs.append("googleapis_cpp_bigtable_protos")
         self.cpp_info.libs.append("googleapis_cpp_spanner_protos")
         self.cpp_info.libs.append("googleapis_cpp_longrunning_operations_protos")
