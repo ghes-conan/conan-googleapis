@@ -22,7 +22,6 @@ class GoogleApisCPP(ConanFile):
 
     def requirements(self):
         self.requires.add("grpc/1.24.3@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.9.1@bincrafters/stable")
 
     def source(self):
         self.run("wget -q https://github.com/googleapis/cpp-cmakefiles/archive/v{}.tar.gz --no-check-certificate".format(self.version))
