@@ -3,7 +3,7 @@ import os
 
 class GoogleApisCPP(ConanFile):
     name = "googleapis"
-    version = "0.2.1"
+    version = "0.6.0"
     url = "https://github.com/googleapis/cpp-cmakefiles"
     homepage = "https://github.com/googleapis/cpp-cmakefiles"
     settings = "os", "compiler", "build_type", "arch"

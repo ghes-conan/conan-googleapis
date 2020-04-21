@@ -8,7 +8,7 @@ image=${ZBUILD_IMAGE:-gcr.io/dmz-vaticlabs-com/jenkins/conan-builder:7-latest}
 zbuild="zbuild --image ${image}"
 
 name="googleapis"
-version="0.2.1"
+version="0.6.0"
 
 user="vatic"
 channel="stable"
