@@ -46,19 +46,26 @@ class GoogleApisCPP(ConanFile):
         cmake.install()
 
     def package_info(self):
-        self.cpp_info.libs.append("googleapis_cpp_bigquery_protos")
-        self.cpp_info.libs.append("googleapis_cpp_bigtable_protos")
-        self.cpp_info.libs.append("googleapis_cpp_spanner_protos")
-        self.cpp_info.libs.append("googleapis_cpp_longrunning_operations_protos")
-        self.cpp_info.libs.append("googleapis_cpp_api_http_protos")
-        self.cpp_info.libs.append("googleapis_cpp_api_annotations_protos")
-        self.cpp_info.libs.append("googleapis_cpp_api_auth_protos")
-        self.cpp_info.libs.append("googleapis_cpp_api_client_protos")
-        self.cpp_info.libs.append("googleapis_cpp_api_resource_protos")
-        self.cpp_info.libs.append("googleapis_cpp_devtools_cloudtrace_v2_trace_protos")
-        self.cpp_info.libs.append("googleapis_cpp_devtools_cloudtrace_v2_tracing_protos")
-        self.cpp_info.libs.append("googleapis_cpp_iam_v1_options_protos")
-        self.cpp_info.libs.append("googleapis_cpp_iam_v1_policy_protos")
-        self.cpp_info.libs.append("googleapis_cpp_iam_v1_iam_policy_protos")
-        self.cpp_info.libs.append("googleapis_cpp_rpc_error_details_protos")
-        self.cpp_info.libs.append("googleapis_cpp_rpc_status_protos")
+        libs = [
+                "googleapis_cpp_api_annotations_protos",
+                "googleapis_cpp_api_auth_protos",
+                "googleapis_cpp_api_client_protos",
+                "googleapis_cpp_api_field_behavior_protos",
+                "googleapis_cpp_api_http_protos",
+                "googleapis_cpp_api_resource_protos",
+                "googleapis_cpp_bigtable_protos",
+                "googleapis_cpp_cloud_bigquery_protos",
+                "googleapis_cpp_devtools_cloudtrace_v2_trace_protos",
+                "googleapis_cpp_devtools_cloudtrace_v2_tracing_protos",
+                "googleapis_cpp_iam_v1_iam_policy_protos",
+                "googleapis_cpp_iam_v1_options_protos",
+                "googleapis_cpp_iam_v1_policy_protos",
+                "googleapis_cpp_longrunning_operations_protos",
+                "googleapis_cpp_pubsub_protos",
+                "googleapis_cpp_rpc_error_details_protos",
+                "googleapis_cpp_rpc_status_protos",
+                "googleapis_cpp_spanner_protos",
+                "googleapis_cpp_storage_protos",
+                "googleapis_cpp_type_expr_protos"]
+
+        self.cpp_info.libs.extend(libs)
